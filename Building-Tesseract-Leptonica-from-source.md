@@ -1,5 +1,3 @@
-# Compiling the .a library files your self
-
 
 ### Step 1 - Prerequisites
 First you need to install these tools:
