@@ -2,7 +2,7 @@
  
 See the Github [Releases page](https://github.com/gali8/Tesseract-OCR-iOS/releases)
 
-#Legacy Releases
+#Older Releases
 
 ### 3.03 (Thanks to [Kevin Conley](https://github.com/kevincon))
 - This update fixes the confidence value issue I reported in #56
