@@ -1,31 +1,14 @@
-#3.1.1 and greater
+#2.22 and greater
  
 See the Github [Releases page](https://github.com/gali8/Tesseract-OCR-iOS/releases)
 
 #Older Releases
 
-### 3.03 (Thanks to [Kevin Conley](https://github.com/kevincon))
-- This update fixes the confidence value issue I reported in #56
-- fixed the memory leak
-- Modified characterBoxes function to return characters in order
-- Removed unused lib files
-- Added some null checks to fix a bug where no text is recognized
-- **Note**: Building the Tesseract OCR Aggregate product will yield a warning about how the Tesseract and Leptonica lib files don't work for the x86_64 architecture. However, everything still works in the simulator for iPhone 5 and lower, as well as on all physical devices. I guess because the libraries work okay with the i386 target.
-- New implementation based off the [API examples for tesseract-ocr](https://code.google.com/p/tesseract-ocr/wiki/APIExample#Result_iterator_example)
-
-### 2.3
-- Bug fixing.
-- CoreImage filters: use <code>[img blackAndWhite];</code> to convert the UIImage to recognize into a RecognizeImageType
-- Rect: use <code>[tesseract setRect:CGRectMake(20, 20, 100, 100)]</code> to define the rect where the text must be recognized
-
 ### 2.23 
+**Note**: There is no tag in the repo for this release
 - There is no need to draw an image for tesseract.
 Instead it's possible just to get raw data from the input image.
 Such way is better, cause in the case of the grayscale input image, there is no need to draw it in RGB color space, increasing memory consumptions significantly.
-
-
-### 2.22 
-- CocoaPods
 
 ### 2.21 
 - tesserackCallbackFunction: leak solved on iDevice. 
