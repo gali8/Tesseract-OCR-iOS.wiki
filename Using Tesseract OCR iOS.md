@@ -17,7 +17,7 @@
 {
      [super viewDidLoad];
 
-	// Languages are used for recognition (e.g. eng, ita, etc.). Tesseract will
+    // Languages are used for recognition (e.g. eng, ita, etc.). Tesseract will
     // search for the .traineddata language file in the tessdata directory. For
     // example, specifying "eng+ita" will search for "eng.traineddata" and
     // "ita.traineddata".
@@ -33,7 +33,7 @@
 	tesseract.delegate = self;
 
     // Optional: Limit the character set Tesseract should try to recognize from
-    [tesseract setVariableValue:@"0123456789" forKey:@"tessedit_char_whitelist"];
+    [tesseract setVariableValue:@"0123456789" forKey:kTSTesseditCharWhitelist];
 
     // See http://www.sk-spell.sk.cx/tesseract-ocr-en-variables for a complete
     // (but not up-to-date) list of Tesseract variables.
@@ -57,6 +57,29 @@
     NSLog(@"progress: %d", tesseract.progress);
     return NO;  // return YES if you need to interrupt Tesseract before it finishes
 }
+```
+
+### Objective-C with NSOperationQueue
+
+```Objective-C
+// Create RecognitionOperation
+RecognitionOperation *operation = [[RecognitionOperation alloc] init];
+
+// Configurate inner Tesseract object like described before
+operation.tesseract.language = kTSLanguages;
+[operation.tesseract setVariableValue:@"01234567890" forKey:kTSTesseditCharWhitelist];
+operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
+
+// Set up the recognitionCompleteBlock to receive Tesseract object after
+// after text recognition. It will hold recognized text.
+operation.recognitionCompleteBlock = ^(Tesseract *recognizedTesseract) {
+    // Retrieve the recognized text on complete
+    NSLog(@"%@", [tesseract recognizedText]);
+};
+
+// Add operation to queue
+NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+[queue addOperation:operation];
 ```
 
 ###Swift
