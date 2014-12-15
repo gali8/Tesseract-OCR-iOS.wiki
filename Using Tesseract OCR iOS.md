@@ -2,6 +2,8 @@
 
 ### Objective-C
 
+#### Using Tesseract object
+
 **MyViewController.h**
 
 ```Objective-C
@@ -59,27 +61,40 @@
 }
 ```
 
-### Objective-C with NSOperationQueue
+#### Using NSOperationQueue
+
+**MyViewController.h**
 
 ```Objective-C
-// Create RecognitionOperation
-RecognitionOperation *operation = [[RecognitionOperation alloc] init];
+#import <TesseractOCR/TesseractOCR.h>
+@interface MyViewController : UIViewController
+@end
+```
 
-// Configurate inner Tesseract object like described before
-operation.tesseract.language = kTSLanguages;
-[operation.tesseract setVariableValue:@"01234567890" forKey:kTSTesseditCharWhitelist];
-operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
+**MyViewController.m**
 
-// Set up the recognitionCompleteBlock to receive Tesseract object after
-// after text recognition. It will hold recognized text.
-operation.recognitionCompleteBlock = ^(Tesseract *recognizedTesseract) {
-    // Retrieve the recognized text on complete
-    NSLog(@"%@", [tesseract recognizedText]);
-};
+```Objective-C
+- (void)viewDidLoad
+{
+    // Create RecognitionOperation
+    RecognitionOperation *operation = [[RecognitionOperation alloc] init];
 
-// Add operation to queue
-NSOperationQueue *queue = [[NSOperationQueue alloc] init];
-[queue addOperation:operation];
+    // Configure inner Tesseract object as described before
+    operation.tesseract.language = @"eng+ita";
+    [operation.tesseract setVariableValue:@"01234567890" forKey:kTSTesseditCharWhitelist];
+    operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
+
+    // Setup the recognitionCompleteBlock to receive the Tesseract object
+    // after text recognition. It will hold the recognized text.
+    operation.recognitionCompleteBlock = ^(Tesseract *recognizedTesseract) {
+        // Retrieve the recognized text upon completion
+        NSLog(@"%@", [tesseract recognizedText]);
+    };
+
+    // Add operation to queue
+    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+    [queue addOperation:operation];
+}
 ```
 
 ###Swift
