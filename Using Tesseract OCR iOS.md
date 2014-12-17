@@ -35,7 +35,7 @@
 	tesseract.delegate = self;
 
     // Optional: Limit the character set Tesseract should try to recognize from
-    [tesseract setVariableValue:@"0123456789" forKey:kTSTesseditCharWhitelist];
+    [tesseract setVariableValue:@"0123456789" forKey:kG8ParamTesseditCharWhitelist];
 
     // See http://www.sk-spell.sk.cx/tesseract-ocr-en-variables for a complete
     // (but not up-to-date) list of Tesseract variables.
@@ -81,7 +81,7 @@
 
     // Configure inner Tesseract object as described before
     operation.tesseract.language = @"eng+ita";
-    [operation.tesseract setVariableValue:@"01234567890" forKey:kTSTesseditCharWhitelist];
+    [operation.tesseract setVariableValue:@"01234567890" forKey:kG8ParamTesseditCharWhitelist];
     operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
 
     // Setup the recognitionCompleteBlock to receive the Tesseract object
