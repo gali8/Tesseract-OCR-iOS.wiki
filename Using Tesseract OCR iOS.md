@@ -8,7 +8,7 @@
 
 ```Objective-C
 #import <TesseractOCR/TesseractOCR.h>
-@interface MyViewController : UIViewController <TesseractDelegate>
+@interface MyViewController : UIViewController <G8TesseractDelegate>
 @end
 ```
 
@@ -24,8 +24,8 @@
     // example, specifying "eng+ita" will search for "eng.traineddata" and
     // "ita.traineddata".
 
-	// Create your Tesseract object using the initWithLanguage method:
-    Tesseract* tesseract = [[Tesseract alloc] initWithLanguage:@"eng+ita"];
+	// Create your G8Tesseract object using the initWithLanguage method:
+    G8Tesseract *tesseract = [[G8Tesseract alloc] initWithLanguage:@"eng+ita"];
 
 	// Set up the delegate to receive Tesseract's callbacks.
 	// self should respond to TesseractDelegate and implement a
@@ -54,7 +54,7 @@
 }
 
 
-- (BOOL)shouldCancelImageRecognitionForTesseract:(Tesseract*)tesseract
+- (BOOL)shouldCancelImageRecognitionForTesseract:(G8Tesseract *)tesseract
 {
     NSLog(@"progress: %d", tesseract.progress);
     return NO;  // return YES if you need to interrupt Tesseract before it finishes
@@ -77,18 +77,18 @@
 - (void)viewDidLoad
 {
     // Create RecognitionOperation
-    RecognitionOperation *operation = [[RecognitionOperation alloc] init];
+    G8RecognitionOperation *operation = [[G8RecognitionOperation alloc] init];
 
-    // Configure inner Tesseract object as described before
+    // Configure inner G8Tesseract object as described before
     operation.tesseract.language = @"eng+ita";
     [operation.tesseract setVariableValue:@"01234567890" forKey:kG8ParamTesseditCharWhitelist];
     operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
 
     // Setup the recognitionCompleteBlock to receive the Tesseract object
     // after text recognition. It will hold the recognized text.
-    operation.recognitionCompleteBlock = ^(Tesseract *recognizedTesseract) {
+    operation.recognitionCompleteBlock = ^(G8Tesseract *recognizedTesseract) {
         // Retrieve the recognized text upon completion
-        NSLog(@"%@", [tesseract recognizedText]);
+        NSLog(@"%@", [recognizedTesseract recognizedText]);
     };
 
     // Add operation to queue
@@ -107,14 +107,14 @@ library. Instructions on configuring a bridging header file can be found in the
 ```Swift
 import UIKit
 
-class ViewController: UIViewController, TesseractDelegate {
+class ViewController: UIViewController, G8TesseractDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        var tesseract:Tesseract = Tesseract();
+        var tesseract:G8Tesseract = G8Tesseract();
         tesseract.language = "eng+ita";
         tesseract.delegate = self;
-        tesseract.setVariableValue("01234567890", forKey: "tessedit_char_whitelist");
+        tesseract.setVariableValue("01234567890", forKey: kG8ParamTesseditCharWhitelist);
         tesseract.image = UIImage(named: "image_sample.jpg");
         tesseract.recognize();
 
@@ -125,7 +125,7 @@ class ViewController: UIViewController, TesseractDelegate {
         super.didReceiveMemoryWarning()
     }
 
-    func shouldCancelImageRecognitionForTesseract(tesseract: Tesseract!) -> Bool {
+    func shouldCancelImageRecognitionForTesseract(tesseract: G8Tesseract!) -> Bool {
         return false; // return true if you need to interrupt tesseract before it finishes
     }
 }
