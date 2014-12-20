@@ -51,7 +51,7 @@
     //tesseract.charBlacklist = @"OoZzBbSs";
 
     // Specify the image Tesseract should recognize on
-    tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite];
+    tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] g8_blackAndWhite];
 
     // Optional: Limit the area of the image Tesseract should recognize on to a rectangle
     tesseract.rect = CGRectMake(20, 20, 100, 100);
@@ -69,6 +69,7 @@
     NSArray *characterBoxes = tesseract.characterBoxes;
     NSArray *characterChoices = tesseract.characterChoices;
     NSArray *confidences = [tesseract confidencesByIteratorLevel:G8PageIteratorLevelWord];
+    UIImage *imageWithBlocks = [tesseract imageWithBlocks:characterBoxes drawText:YES thresholded:NO]; 
 }
 
 - (void)progressImageRecognitionForTesseract:(G8Tesseract *)tesseract {
@@ -101,7 +102,7 @@
     // Configure inner G8Tesseract object as described before
     operation.tesseract.language = @"eng+ita";
     operation.tesseract.charWhitelist = @"01234567890";
-    operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] blackAndWhite]];
+    operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] g8_blackAndWhite]];
 
     // Setup the recognitionCompleteBlock to receive the Tesseract object
     // after text recognition. It will hold the recognized text.
