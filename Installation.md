@@ -16,7 +16,7 @@ pod 'TesseractOCRiOS', '3.4.0'
 Add the following line to your Podfile then run `pod update`
 
 ```
-pod 'TesseractOCRiOS', :git => 'https://github.com/gali8/Tesseract-OCR-iOS.git'
+pod 'TesseractOCRiOS', :head
 ```
 ** WARNING **: This uses the GitHub repository's master branch as the source
 for the library. This is not based off of any stable Tesseract OCR iOS release.
