@@ -37,7 +37,7 @@ G8Tesseract *tesseract = [[G8Tesseract alloc] initWithLanguage:@"eng"
                                               engineMode:G8OCREngineModeTesseractOnly];
 ```
 #### Using one or more configuration files
-Let's say you have one or more Tesseract configuration files in your "tessdata" folder. You can initialize a `G8Tesseract` object using these files as part of initialization by providing an array of the absolute file paths to the configuration files:
+Let's say you have one or more Tesseract configuration files in your "tessdata" folder (under a subdirectory of "tessconfigs" or "configs", as required by Tesseract). You can initialize a `G8Tesseract` object using these files as part of initialization by providing an array of the absolute file paths to the configuration files:
 
 ***debugConfig.txt***
 ```
@@ -62,8 +62,9 @@ NSString *tessdataFolderName = @"tessdata";
 NSString *tessdataFolderPathFromTheBundle = [[resourcePath stringByAppendingPathComponent:tessdataFolderName] stringByAppendingString:@"/"];
 NSString *debugConfigFileName = @"debugConfig.txt";
 NSString *recognitionConfigFileName = @"recognitionConfig.txt";
-NSString *debugConfigFilePath = [tessdataFolderPathFromTheBundle stringByAppendingPathComponent:debugConfigFileName];
-NSString *recognitionConfigFilePath = [tessdataFolderPathFromTheBundle stringByAppendingPathComponent:recognitionConfigFileName];
+NSString *tessConfigsFolderName = @"tessconfigs";
+NSString *debugConfigFilePath = [[tessdataFolderPathFromTheBundle stringByAppendingPathComponent:tessConfigsFolderName]  stringByAppendingPathComponent:debugConfigsFileName];
+NSString *recognitionConfigFilePath = [[tessdataFolderPathFromTheBundle stringByAppendingPathComponent:tessConfigsFolderName]  stringByAppendingPathComponent:recognitionConfigsFileName];
 
 // Initialize the `G8Tesseract` object using the config files
 G8Tesseract *tesseract = [[G8Tesseract alloc] initWithLanguage:kG8Languages
@@ -94,4 +95,3 @@ G8Tesseract *tesseract = [[G8Tesseract alloc] initWithLanguage:@"eng"
 Upon executing the code above, the directory "Caches/foo/bar/tessdata" will be created (if it doesn't already exist), and all of the contents of the referenced "tessdata" folder in the Xcode project will be copied there. Finally, Tesseract will be initialized to use "Caches/foo/bar/tessdata" as its tessdata location, and it will search for any language/configuration files there.
 
 So if you later download a new language/configuration file, store it in "Caches/foo/bar/tessdata" and re-initialize Tesseract with the same cachesRelatedDataPath but this time specifying the new language/configuration file for the `initWithLanguage` and/or `configFileNames` options.
-
