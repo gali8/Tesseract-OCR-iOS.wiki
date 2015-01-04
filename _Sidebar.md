@@ -8,5 +8,6 @@
 
 #Advanced Topics
 
+* [Advanced Tesseract Configuration](https://github.com/gali8/Tesseract-OCR-iOS/wiki/Advanced-Tesseract-Configuration)
 * [Building Tesseract/Leptonica from source](https://github.com/gali8/Tesseract-OCR-iOS/wiki/Building-Tesseract-Leptonica-from-source)
 * [Contributing](https://github.com/gali8/Tesseract-OCR-iOS/wiki/Contributing)
