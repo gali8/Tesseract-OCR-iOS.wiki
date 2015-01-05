@@ -1,1 +1,0 @@
-Tips & Tricks (Improving OCR Results)
