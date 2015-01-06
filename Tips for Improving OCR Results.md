@@ -26,4 +26,7 @@ stillImageFilter.blurRadiusInPixels = 4.0 // adjust this to tweak the blur radiu
 
 // Retrieve the filtered image from the filter
 UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
+
+// send thresholded image to the Tesseract
+tesseract.image = filteredImage;
 ```
