@@ -53,8 +53,8 @@ tesseract.image = [UIImage imageNamed:@"my_test_image.jpg"];
     // Retrieve the filtered image from the filter
     UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
 
-    // returning filteredImage to Tesseract instead of the original one 
-    // allows us to bypass the integrated thresholding step
+    // Returning filteredImage to Tesseract instead of the original one 
+    // allows us to bypass the integrated thresholding step.
     // filteredImage will be send immediately to the recognition step
     return filteredImage;
 }
