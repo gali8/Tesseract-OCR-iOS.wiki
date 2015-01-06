@@ -27,6 +27,35 @@ stillImageFilter.blurRadiusInPixels = 4.0 // adjust this to tweak the blur radiu
 // Retrieve the filtered image from the filter
 UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
 
-// send thresholded image to the Tesseract
+// send thresholded image to Tesseract
 tesseract.image = filteredImage;
+```
+
+It should be noticed that Tesseract has integrated Otsu's thresholder, which operates as a first step of the recognition process. In the case you've already done thresholding, you would probably wish to bypass the integrated Tesseract thresholder step. That's possible with the `preprocessedImageForTesseract:sourceImage:` Tesseract delegate method. That's called (if implemented) before the integrated thresholder starts and forbid running the internal thresholder, if returns an image. So the code above should be changed as following:
+
+``` Objective-C
+// somewhere in the function of your class
+// sets the delegate
+tesseract.delegate = self;
+// send an original image to Tesseract
+tesseract.image = [UIImage imageNamed:@"my_test_image.jpg"];
+
+// Tesseract delegate method
+- (UIImage *)preprocessedImageForTesseract:(G8Tesseract *)tesseract sourceImage:(UIImage *)sourceImage {
+
+    // sourceImage is the same image you sent to Tesseract above
+    UIImage *inputImage = [UIImage imageNamed:@"my_test_image.jpg"];
+
+    // Initialize our adaptive threshold filter
+    GPUImageAdaptiveThresholdFilter *stillImageFilter = [[GPUImageAdaptiveThresholdFilter alloc] init];
+    stillImageFilter.blurRadiusInPixels = 4.0 // adjust this to tweak the blur radius of the filter, defaults to 4.0
+
+    // Retrieve the filtered image from the filter
+    UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
+
+    // returning filteredImage to Tesseract instead of the original one 
+    // allows us to bypass the integrated thresholding step
+    // filteredImage will be send immediately to the recognition step
+    return filteredImage;
+}
 ```
