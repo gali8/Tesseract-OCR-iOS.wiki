@@ -40,7 +40,7 @@ tesseract.delegate = self;
 // send an original image to Tesseract
 tesseract.image = [UIImage imageNamed:@"my_test_image.jpg"];
 
-// Tesseract delegate method
+// Tesseract delegate method inside of your class
 - (UIImage *)preprocessedImageForTesseract:(G8Tesseract *)tesseract sourceImage:(UIImage *)sourceImage {
 
     // sourceImage is the same image you sent to Tesseract above
