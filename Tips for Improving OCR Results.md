@@ -9,7 +9,7 @@ https://code.google.com/p/tesseract-ocr/wiki/ImproveQuality
 
 It's worth reading because it explains the kinds of processing Tesseract does and does not do, which is useful in determining what preprocessing to perform on an image.
 
-# Using GPUImage's adaptive threshold
+# Using GPUImage's Adaptive Threshold Filter
 [GPUImage](https://github.com/BradLarson/GPUImage) is a fantastic image processing library for iOS that filters images on the GPU, so it's really fast. It even comes with a photo camera and a live video camera that you can use to create a pipeline of one or more filters.
 
 You can use GPUImage's `GPUImageAdaptiveThresholdFilter` to preprocess an image for performing OCR, which "determines the local luminance around a pixel, then turns the pixel black if it is below that local luminance and white if above. This can be useful for picking out text under varying lighting conditions."
@@ -27,24 +27,30 @@ stillImageFilter.blurRadiusInPixels = 4.0 // adjust this to tweak the blur radiu
 // Retrieve the filtered image from the filter
 UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
 
-// send thresholded image to Tesseract
+// Give Tesseract the filtered image
 tesseract.image = filteredImage;
 ```
 
-It should be noticed that Tesseract has integrated Otsu's thresholder, which operates as a first step of the recognition process. In the case you've already done thresholding, you would probably wish to bypass the integrated Tesseract thresholder step. That's possible with the `preprocessedImageForTesseract:sourceImage:` Tesseract delegate method. That's called (if implemented) before the integrated thresholder starts and forbid running the internal thresholder, if returns an image. So the code above should be changed as following:
+# Bypassing Tesseract's Internal Thresholder
+
+By default, Tesseract applies [Otsu's thresholding method](http://en.wikipedia.org/wiki/Otsu%27s_method) to every image as a pre-processing step of the recognition process. 
+
+But if you've already performed your own pre-processing/thresholding (as with using the GPUImage code above), you will probably want to bypass the internal Tesseract thresholding step. That's possible with the `preprocessedImageForTesseract:sourceImage:` Tesseract delegate method. If implemented, that method is called before the internal thresholder and prevents the running of the internal thresholder, as long as the method returns an image. 
+
+If you wanted to skip the internal thresholding step, the  GPUImage code above should be changed as follows:
 
 ``` Objective-C
 // somewhere in the function of your class
-// sets the delegate
+// set the delegate
 tesseract.delegate = self;
-// send an original image to Tesseract
+// give the original, non-processed image to Tesseract
 tesseract.image = [UIImage imageNamed:@"my_test_image.jpg"];
 
 // Tesseract delegate method inside of your class
 - (UIImage *)preprocessedImageForTesseract:(G8Tesseract *)tesseract sourceImage:(UIImage *)sourceImage {
 
     // sourceImage is the same image you sent to Tesseract above
-    UIImage *inputImage = [UIImage imageNamed:@"my_test_image.jpg"];
+    UIImage *inputImage = sourceImage;
 
     // Initialize our adaptive threshold filter
     GPUImageAdaptiveThresholdFilter *stillImageFilter = [[GPUImageAdaptiveThresholdFilter alloc] init];
@@ -53,9 +59,9 @@ tesseract.image = [UIImage imageNamed:@"my_test_image.jpg"];
     // Retrieve the filtered image from the filter
     UIImage *filteredImage = [stillImageFilter imageByFilteringImage:inputImage];
 
-    // Returning filteredImage to Tesseract instead of the original one 
-    // allows us to bypass the integrated thresholding step.
-    // filteredImage will be send immediately to the recognition step
+    // Give the filteredImage to Tesseract instead of the original one, 
+    // allowing us to bypass the internal thresholding step.
+    // filteredImage will be sent immediately to the recognition step
     return filteredImage;
 }
 ```
