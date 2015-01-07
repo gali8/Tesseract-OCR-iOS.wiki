@@ -41,7 +41,7 @@
     tesseract.delegate = self;
 
     // Optional: Limit the character set Tesseract should try to recognize from
-   tesseract.charWhitelist = @"0123456789";
+    tesseract.charWhitelist = @"0123456789";
 
     // This is wrapper for common Tesseract variable kG8ParamTesseditCharWhitelist:
     // [tesseract setVariableValue:@"0123456789" forKey:kG8ParamTesseditCharBlacklist];
@@ -66,9 +66,9 @@
     NSLog(@"%@", [tesseract recognizedText]);
 
     // You could retrieve more information about recognized text with that methods:
-    NSArray *characterBoxes = tesseract.characterBoxes;
+    NSArray *characterBoxes = [tesseract recognizedBlocksByIteratorLevel:G8PageIteratorLevelSymbol];
+    NSArray *paragraphs = [tesseract recognizedBlocksByIteratorLevel:G8PageIteratorLevelParagraph];
     NSArray *characterChoices = tesseract.characterChoices;
-    NSArray *confidences = [tesseract confidencesByIteratorLevel:G8PageIteratorLevelWord];
     UIImage *imageWithBlocks = [tesseract imageWithBlocks:characterBoxes drawText:YES thresholded:NO]; 
 }
 
