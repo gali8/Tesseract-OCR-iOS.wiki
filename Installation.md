@@ -37,3 +37,15 @@ It should look like this if you did it correctly:
 
 Note how the tessdata folder has a blue icon, indicating it was imported as a
 referenced folder instead of a symbolic group.
+
+
+**Side note:
+I (mdenty) used to put TesseractOCR.framework as an embedded framework in my project.
+Since iOS7 does not support embedded frameworks, I've decided to put TesseractOCR as "normal" framework.
+My project built and linked without problem, but at runtime I use `- (UIImage *)g8_blackAndWhite;` method of `UIImage (G8Filters)` category and I got something like:
+````
+reason: '-[UIImage g8 blackAndWhite]: unrecognized selector sent to instance
+```
+
+I solved the problem by setting `GENERATE_MASTER_OBJECT_FILE = YES` in the Tesseract OCR IOS.xcodeproj build settings. This should lead to a bit bigger executable file.
+End of side note.
