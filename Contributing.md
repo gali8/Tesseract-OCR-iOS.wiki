@@ -14,8 +14,6 @@ There are three projects/targets in Tesseract-OCR-iOS.xcworkspace:
 Once you make your changes, test the library as described above to make sure that your changes have not caused any of the unit tests to fail. If all tests pass, commit your changes to your fork, and then you can submit a pull request back to this repository and we will work with you to merge your changes.
 
 ###Active Contributors
-* Daniele Galiotto (founder) - iOS Freelance Developer -
-* **[www.g8production.com](http://www.g8production.com)**
-Kevin Conley - Stanford Graduate Fellow - **[www.kevintechnology.com](http://www.kevintechnology.com)**
-
-In addition to @gail8 and @kevinconnely's hard work, this project has [several active contributors](https://github.com/gali8/Tesseract-OCR-iOS/graphs/contributors).
+* Daniele Galiotto (founder) - iOS Freelance Developer - **[www.g8production.com](http://www.g8production.com)**
+* Kevin Conley - **[www.kevintechnology.com](http://www.kevintechnology.com)**
+* **[Many other amazing developers!](https://github.com/gali8/Tesseract-OCR-iOS/graphs/contributors)**
