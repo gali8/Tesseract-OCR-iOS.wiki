@@ -12,7 +12,7 @@ First install CocoaPods; instructions are here: http://cocoapods.org/
 Add the following line to your Podfile then run `pod install`
 
 ```
-pod 'TesseractOCRiOS', '3.4.0'
+pod 'TesseractOCRiOS', '4.0.0'
 ```
 #### Using the development version
 Add the following line to your Podfile then run `pod install`
