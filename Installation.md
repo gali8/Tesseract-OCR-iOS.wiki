@@ -23,6 +23,16 @@ pod 'TesseractOCRiOS', :git => 'https://github.com/gali8/Tesseract-OCR-iOS.git'
 ** WARNING **: This uses the GitHub repository's master branch as the source
 for the library. This is not based off of any stable Tesseract OCR iOS release.
 
+#### Import libz.dylib to target
+
+- Go to target section
+- 'Build Phases' tab
+- Open 'Link Binaries With Libraries'
+- Click on + button
+- Search and select libz.dylib
+- Click on the Add Button
+
+
 ### Importing the tessdata folder
 
 Import your `tessdata` folder (you can download one for your language from https://code.google.com/p/tesseract-ocr/downloads/list) into the root of your project **AS A REFERENCED FOLDER** (see below). It contains the Tesseract trained data files. You can add your own trained data files here too.
@@ -37,7 +47,6 @@ It should look like this if you did it correctly:
 
 Note how the tessdata folder has a blue icon, indicating it was imported as a
 referenced folder instead of a symbolic group.
-
 
 **Side note:**
 I (mdenty) used to put TesseractOCR.framework as an embedded framework in my project.
