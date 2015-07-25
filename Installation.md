@@ -58,3 +58,6 @@ reason: '-[UIImage g8 blackAndWhite]: unrecognized selector sent to instance
 
 I solved the problem by setting `GENERATE_MASTER_OBJECT_FILE = YES` in the Tesseract OCR IOS.xcodeproj build settings. This should lead to a bit bigger executable file.
 _End of side note._
+
+
+Also, add `-lstdc++` to your other linker flags or you may get a slew of errors.
