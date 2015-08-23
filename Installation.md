@@ -14,8 +14,8 @@ Add the following line to your Podfile then run `pod install`
 ```
 pod 'TesseractOCRiOS', '4.0.0'
 ```
-#### Using the development version
-Add the following line to your Podfile then run `pod install`
+#### (Optional) Using the development version
+You can optionally use the development version of this library instead of the 4.0.0 release. Of course, you should only have one TesseractOCRiOS line in your Podfile (the 4.0.0 release or this one). To use the development version, add the following line to your Podfile then run `pod install`
 
 ```
 pod 'TesseractOCRiOS', :git => 'https://github.com/gali8/Tesseract-OCR-iOS.git'
