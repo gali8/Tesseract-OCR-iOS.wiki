@@ -126,6 +126,7 @@ library. Instructions on configuring a bridging header file can be found in the
 
 ```Swift
 import UIKit
+import TesseractOCR
 
 class ViewController: UIViewController, G8TesseractDelegate {
     override func viewDidLoad() {
