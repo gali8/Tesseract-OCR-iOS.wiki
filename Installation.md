@@ -62,7 +62,8 @@ _End of side note._
 
 Also, add `-lstdc++` to your other linker flags or you may get a slew of errors.
 
-if you are working with Swift (ios 9):
+Work with Swift (ios 9):
+------------------------
 set ENABLE_BITCODE = NO 
 
 Don't forget to import the "import TesseractOCR" at the class you are working
