@@ -23,7 +23,7 @@
     // will search for the .traineddata language file in the tessdata directory. 
     // For example, specifying "eng+ita" will search for "eng.traineddata" and
     // "ita.traineddata". Cube engine will search for "eng.cube.*" files.
-    // See https://code.google.com/p/tesseract-ocr/downloads/list.
+    // See https://github.com/tesseract-ocr/tessdata.
 
     // Create your G8Tesseract object using the initWithLanguage method:
     G8Tesseract *tesseract = [[G8Tesseract alloc] initWithLanguage:@"eng+ita"];
