@@ -66,4 +66,11 @@ Work with Swift (ios 9):
 ------------------------
 set ENABLE_BITCODE = NO 
 
+Work with Swift (iOS 10):
+------------------------
+set ENABLE_BITCODE = NO
+then, see answer here. The POD's bitcode must be Bitcode disabled as well. 
+https://github.com/gali8/Tesseract-OCR-iOS/issues/279#issuecomment-287415081
+
+
 Don't forget to import the "import TesseractOCR" at the class you are working
