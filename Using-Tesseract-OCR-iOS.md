@@ -117,7 +117,8 @@
 }
 ```
 
-###Swift
+### Swift
+
 Make sure that you have used an Objective-C bridging header to include the
 library. Instructions on configuring a bridging header file can be found in the
 [Apple Developer Library](https://developer.apple.com/library/ios/documentation/swift/conceptual/buildingcocoaapps/MixandMatch.html#//apple_ref/doc/uid/TP40014216-CH10-XID_77).
