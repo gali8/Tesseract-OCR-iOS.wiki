@@ -97,12 +97,11 @@
 - (void)viewDidLoad
 {
     // Create RecognitionOperation
-    G8RecognitionOperation *operation = [[G8RecognitionOperation alloc] init];
+    G8RecognitionOperation *operation = [[G8RecognitionOperation alloc] initWithLanguage:@"eng+ita"];
 
     // Configure inner G8Tesseract object as described before
-    operation.tesseract.language = @"eng+ita";
     operation.tesseract.charWhitelist = @"01234567890";
-    operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] g8_blackAndWhite]];
+    operation.tesseract.image = [[UIImage imageNamed:@"image_sample.jpg"] g8_blackAndWhite];
 
     // Setup the recognitionCompleteBlock to receive the Tesseract object
     // after text recognition. It will hold the recognized text.
