@@ -52,7 +52,7 @@ referenced folder instead of a symbolic group.
 I (mdenty) used to put TesseractOCR.framework as an embedded framework in my project.
 Since iOS7 does not support embedded frameworks, I've decided to put TesseractOCR as "normal" framework.
 My project built and linked without problem, but at runtime I use `- (UIImage *)g8_blackAndWhite;` method of `UIImage (G8Filters)` category and I got something like:
-````
+```
 reason: '-[UIImage g8 blackAndWhite]: unrecognized selector sent to instance
 ```
 
