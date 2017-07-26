@@ -23,13 +23,13 @@ pod 'TesseractOCRiOS', :git => 'https://github.com/gali8/Tesseract-OCR-iOS.git'
 ** WARNING **: This uses the GitHub repository's master branch as the source
 for the library. This is not based off of any stable Tesseract OCR iOS release.
 
-#### Import libz.dylib to target, if it's not been automatically 
+#### Import libz.dylib (or libz.tbd) to target, if it's not been automatically 
 
 - Go to target section
 - 'Build Phases' tab
 - Open 'Link Binaries With Libraries'
 - Click on + button
-- Search and select libz.dylib
+- Search and select libz.dylib or libz.tbd
 - Click on the Add Button
 
 
