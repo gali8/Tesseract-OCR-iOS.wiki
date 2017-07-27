@@ -55,21 +55,19 @@ On **XCode 9** Reference folder is not automatically supported. To use it, just 
 * Add your Tesseract trained data files into the `tessdata` folder
 * Right click on YourProject.**xcodeproj** and click on `Show Package Contents`
 * Double click on `project.pbxproj` (open it with XCode)
-* Edit that file: 
-
-  Add into the /* Begin PBXBuildFile section */:
+* Add into the /* Begin PBXBuildFile section */:
 
 `64E9ADE81F2A2436007BAC6F /* tessdata in Resources */ = {isa = PBXBuildFile; fileRef = 64E9ADE71F2A2436007BAC6F /* tessdata */; };`
 
-  Add into the /* Begin PBXFileReference section */:
+* Add into the /* Begin PBXFileReference section */:
 
         `64E9ADE71F2A2436007BAC6F /* tessdata */ = {isa = PBXFileReference; lastKnownFileType = folder; path = tessdata; sourceTree = "<group>"; };`
 
-  Add into the /* Begin PBXGroup section */, at the same level of the `AppDelegate.swift`:
+* Add into the /* Begin PBXGroup section */, at the same level of the `AppDelegate.swift`:
 
 `64E9ADE71F2A2436007BAC6F /* tessdata */,`
 
-  Add into the /* Begin PBXResourcesBuildPhase section */, at the same level of the `Main.storyboard in Resources`:
+* Add into the /* Begin PBXResourcesBuildPhase section */, at the same level of the `Main.storyboard in Resources`:
 
 `64E9ADE81F2A2436007BAC6F /* tessdata in Resources */,`
 
