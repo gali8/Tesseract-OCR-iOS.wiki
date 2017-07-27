@@ -48,30 +48,31 @@ It should look like this if you did it correctly:
 Note how the tessdata folder has a blue icon, indicating it was imported as a
 referenced folder instead of a symbolic group.
 
-**Side note:**
-On **XCode 9** the Reference folders are not automatically supported so, ignore the step above and follow these steps.
+**XCode 9:**
+On **XCode 9** Reference folder is not automatically supported. To use it, just ignore the step above and follow these steps.
 
-* Create a `tessdata` folder into the project folder (open the project folder on Finder and create the `tessdata` folder at the same level of the `AppDelegate.swift` file)
+* Create a `tessdata` folder into the project folder (open the project folder on Finder and create the `tessdata` folder at the same level of the `AppDelegate.swift` file). Do **not** add this folder into the XCode project.
 * Add your Tesseract trained data files into the `tessdata` folder
 * Right click on YourProject.**xcodeproj** and click on `Show Package Contents`
 * Double click on `project.pbxproj` (open it with XCode)
 * Edit that file: 
 
-Add into the /* Begin PBXBuildFile section */:
+  Add into the /* Begin PBXBuildFile section */:
 
 `64E9ADE81F2A2436007BAC6F /* tessdata in Resources */ = {isa = PBXBuildFile; fileRef = 64E9ADE71F2A2436007BAC6F /* tessdata */; };`
 
-Add into the /* Begin PBXFileReference section */:
+  Add into the /* Begin PBXFileReference section */:
 
         `64E9ADE71F2A2436007BAC6F /* tessdata */ = {isa = PBXFileReference; lastKnownFileType = folder; path = tessdata; sourceTree = "<group>"; };`
 
-Add into the /* Begin PBXGroup section */, at the same level of the `AppDelegate.swift`:
+  Add into the /* Begin PBXGroup section */, at the same level of the `AppDelegate.swift`:
 
 `64E9ADE71F2A2436007BAC6F /* tessdata */,`
 
-Add into the /* Begin PBXResourcesBuildPhase section */, at the same level of the `Main.storyboard in Resources`:
+  Add into the /* Begin PBXResourcesBuildPhase section */, at the same level of the `Main.storyboard in Resources`:
 
 `64E9ADE81F2A2436007BAC6F /* tessdata in Resources */,`
+
 
 * Save the file
 * Open the project in XCode 9
