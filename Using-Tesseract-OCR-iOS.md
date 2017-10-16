@@ -132,14 +132,14 @@ class ViewController: UIViewController, G8TesseractDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        var tesseract:G8Tesseract = G8Tesseract(language:"eng+ita");
-        //tesseract.language = "eng+ita";
-        tesseract.delegate = self;
-        tesseract.charWhitelist = "01234567890";
-        tesseract.image = UIImage(named: "image_sample.jpg");
-        tesseract.recognize();
+        var tesseract:G8Tesseract = G8Tesseract(language:"eng+ita")
+        //tesseract.language = "eng+ita"
+        tesseract.delegate = self
+        tesseract.charWhitelist = "01234567890"
+        tesseract.image = UIImage(named: "image_sample.jpg")
+        tesseract.recognize()
 
-        NSLog("%@", tesseract.recognizedText);
+        print(tesseract.recognizedText)
     }
 
     override func didReceiveMemoryWarning() {
