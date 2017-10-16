@@ -147,7 +147,7 @@ class ViewController: UIViewController, G8TesseractDelegate {
     }
 
     func shouldCancelImageRecognitionForTesseract(tesseract: G8Tesseract!) -> Bool {
-        return false; // return true if you need to interrupt tesseract before it finishes
+        return false // return true if you need to interrupt tesseract before it finishes
     }
 }
 ```
