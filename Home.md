@@ -16,7 +16,8 @@ Need more lower-level control over Tesseract? Take a look at [Advanced Tesseract
 libstdc++ is removed in iOS 12 simulator but it remains in the iOS 12.0 (device) .
 So as a workaround you can add following command to your pod file if you're using Cocoapods as a dependency manager:
 
-`post_install do |installer|
+`
+post_install do |installer|
     installer.pods_project.targets.each do |target|
         if target.name == 'TesseractOCRiOS'
             target.build_configurations.each do |config|
@@ -35,7 +36,8 @@ So as a workaround you can add following command to your pod file if you're usin
             end
         end
     end
-end`
+end
+`
 
 # License
 
