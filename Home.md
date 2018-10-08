@@ -16,6 +16,9 @@ Need more lower-level control over Tesseract? Take a look at [Advanced Tesseract
 libstdc++ is removed in iOS 12 simulator but it remains in the iOS 12.0 (device) .
 So as a workaround you can add following command to your pod file if you're using Cocoapods as a dependency manager:
 
+<script src="https://gist.github.com/gali8/7d090865a904a16caf5a7a3116c3c3ab.js"></script>
+
+
 # XCode 10
 [https://stackoverflow.com/questions/52331634/xcode-10-0-gm-dyld-lazy-symbol-binding-failed-cant-resolve-symbol-cxa-gu](https://stackoverflow.com/questions/52331634/xcode-10-0-gm-dyld-lazy-symbol-binding-failed-cant-resolve-symbol-cxa-gu) by [VJ_iOS](https://stackoverflow.com/users/4140018/vj-ios)
 
