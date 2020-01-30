@@ -10,7 +10,7 @@ Not happy with Tesseract's recognition results? Refer to the [Tips for Improving
 
 Need more lower-level control over Tesseract? Take a look at [Advanced Tesseract Configuration](https://github.com/gali8/Tesseract-OCR-iOS/wiki/Advanced-Tesseract-Configuration).
 
-# XCode 10
+# Xcode 10
 [https://stackoverflow.com/questions/52331634/xcode-10-0-gm-dyld-lazy-symbol-binding-failed-cant-resolve-symbol-cxa-gu](https://stackoverflow.com/questions/52331634/xcode-10-0-gm-dyld-lazy-symbol-binding-failed-cant-resolve-symbol-cxa-gu) by [VJ_iOS](https://stackoverflow.com/users/4140018/vj-ios)
 
 libstdc++ is removed in iOS 12 simulator but it remains in the iOS 12.0 (device) .
